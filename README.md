@@ -1,6 +1,16 @@
 # Geçmişin Gelgitleri
 
-Tarayıcıda oynanan, çevrimdışı çalışan etkileşimli bir hikâye deneyimi. Kurulum, internet bağlantısı ve hesap gerektirmez.
+Tarayıcıda oynanan, çevrimdışı çalışan metin tabanlı bir etkileşimli hikâyedir. Kurulum, internet bağlantısı ve hesap gerektirmez.
+
+## Oyun nedir?
+
+Geçmişin Gelgitleri, sakin bir kıyı kasabasında geçen bir okuma ve karar deneyimidir. Katılımcı sahneleri sırayla okur; her sahnede hazır bir cümle seçer ya da kendi cümlenizi yazar. Sekiz kararın ardından düşünce aktarımı gelir: otuz parçadan dört ilâ sekizini işaretleyip nedeninizi bir cümleyle yazarsınız. Marea ve Sententia adlı iki kıyı tamamlandığında ortak final açılır.
+
+## Amaç
+
+Amaç, okurun metni nasıl karşıladığını, hangi yöne meylettiğini ve geride bıraktığı cümlenin izini görmesidir. Kendi cümleniz olay akışını değiştirmez; yönü okunur ve hikâyenin iz/imza katmanında kalır. Puan, eşik ve kilitler sabittir.
+
+Bu bir test, değerlendirme ya da klinik uygulama değildir. Doğru cevap yok; yorum sende. Bu bir değerlendirme değil. Ana hikâyede savaş veya bulmaca yer almaz; günlük üç seçenekli bulmaca yalnızca finalden sonra ayrı bir alanda durur.
 
 ## Dosyalar
 
