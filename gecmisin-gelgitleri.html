@@ -6314,6 +6314,10 @@ function bitir(tekrar) {
   if (okumaBaslik) {
     okumaBaslik.textContent = genelFinal ? "İki hikâye, altı okuma" : "Bu kıyının altı okuması";
   }
+  /* Ortak finalden sonra tek kıyı yeniden oynanırsa eski iki profil satırı
+     yeni altı okumanın üstünde kalmasın. Ortak finalde yeniden doldurulur. */
+  const genelProfilAlani = document.getElementById("genel-profiller");
+  if (genelProfilAlani) genelProfilAlani.innerHTML = "";
 
   if (!genelFinal) {
   const belirsiz = durum.secimler.filter(serbestBelirsiz);
