@@ -33,13 +33,14 @@ ZIP paketini tercih ederseniz dosyayı çıkarın ve içindeki HTML dosyasını 
 - İlerlemeniz yalnızca kullandığınız tarayıcının yerel depolama alanında tutulur.
 - Oyun dışarıya veri göndermez; ağ isteği, uzak dosya ve üçüncü taraf hizmeti yoktur.
 - Ayarlardaki kayıt koduyla ilerlemeyi başka bir tarayıcıya taşıyabilirsiniz. Açılış ekranındaki **KODLA DEVAM ET** seçeneği bu kod için kullanılır.
+- İki kıyı bittiyse kod yalnızca son kıyıyı değil, iki kıyının okuma özetlerini de taşır; başka bir cihazda açtığınızda ortak final ve altı okuma kartı kaybolmaz.
 - Tam sıfırlama için ayarlardaki **KAYDI SİL** seçeneğini kullanın.
 - Bu deneyim bir değerlendirme ya da klinik uygulama değildir. Doğru cevap yok; yorum sende. Bu bir değerlendirme değil.
 
 ## Sürüm doğrulaması (SHA-256)
 
-- `gecmisin-gelgitleri.html`: `DF2F71C5E3206F8B8FF50C922D06173C3FB142380DF48C5F63F6DC25138E6B54`
-- `gecmisin-gelgitleri.zip`: `A6A241F5C7AB115C412061297E09243F302E73144B0E73342F36A00493DB9905`
+- `gecmisin-gelgitleri.html`: `F0EB1066E1063F3CC6343688E017EBCC7328B58C014DB13714D9346032899C4D`
+- `gecmisin-gelgitleri.zip`: `407BF0DE3CC4AE08A2626060BEE1D39030E059EE219A21CF9DE08433A6BCB6CC`
 
 ---
 

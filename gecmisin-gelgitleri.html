@@ -1406,8 +1406,8 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
       </div>
     </div>
 
-    <div class="son-adim" data-kosul="genel">
-      <h2 class="yol-baslik" tabindex="-1">İki hikâye, altı okuma</h2>
+    <div class="son-adim">
+      <h2 id="okuma-baslik" class="yol-baslik" tabindex="-1">Altı okuma</h2>
       <div id="genel-profiller" class="genel-profiller"></div>
       <div id="okuma" class="okuma"></div>
     </div>
@@ -3763,6 +3763,9 @@ function kayitYaz() {
 function kayitHamYaz(k) {
   const temiz = normalizeKayit(k);
   if (!temiz) return false;
+  /* Kod zarfındaki iki kıyı özeti kayda yazılmaz; özetler kendi zarf
+     alanında durur. Aksi hâlde her kayıt kodu iki kez büyürdü. */
+  delete temiz.__sonuclar;
   const ham = JSON.stringify(temiz);
   let yazildi = false;
   try { window.localStorage.setItem(KAYIT_ANAHTARI, ham); yazildi = true; } catch (e) { /* depo kapalı */ }
@@ -3771,8 +3774,14 @@ function kayitHamYaz(k) {
   return yazildi;
 }
 
-function kayitKodla(k) {
-  const json = JSON.stringify(k);
+/* Kod, yalnızca etkin kıyının kaydını değil; iki kıyı bittiyse ortak finalin
+   özetlerini de taşır. Böylece kod başka bir cihazda açıldığında altı okuma
+   kartları kaybolmaz. Eski düz kayıt kodları aynen okunur. */
+function kayitKodla(k, sonuclar) {
+  const govde = sonuclar
+    ? { surum: 3, kayit: k, sonuclar: sonuclar }
+    : k;
+  const json = JSON.stringify(govde);
   if (typeof btoa !== "function" && typeof Buffer !== "undefined") {
     return Buffer.from(json, "utf8").toString("base64");
   }
@@ -3784,6 +3793,8 @@ function kayitKodla(k) {
   return btoa(unescape(encodeURIComponent(json)));
 }
 
+/* Yeni kod sürümü 3 bir zarf taşır: { kayit, sonuclar }. Eski sürüm 2
+   kodları düz kayıt olarak okunmaya devam eder. */
 function kayitKodCoz(kod) {
   const temiz = String(kod || "").replace(/\s+/g, "");
   if (!temiz || temiz.length > 200000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(temiz)) return null;
@@ -3791,8 +3802,16 @@ function kayitKodCoz(kod) {
   if (typeof atob !== "function" && typeof Buffer !== "undefined") {
     try { json = Buffer.from(temiz, "base64").toString("utf8"); }
     catch (e) { return null; }
-    try { return normalizeKayit(JSON.parse(json)); }
-    catch (e) { return null; }
+    try {
+      const veri = JSON.parse(json);
+      if (veri && veri.surum === 3 && veri.kayit) {
+        const k = normalizeKayit(veri.kayit);
+        if (!k) return null;
+        k.__sonuclar = veri.sonuclar || null;
+        return k;
+      }
+      return normalizeKayit(veri);
+    } catch (e) { return null; }
   }
   try {
     if (typeof TextDecoder === "function") {
@@ -3802,8 +3821,16 @@ function kayitKodCoz(kod) {
       json = new TextDecoder().decode(baytlar);
     } else json = decodeURIComponent(escape(atob(temiz)));
   } catch (e) { return null; }
-  try { return normalizeKayit(JSON.parse(json)); }
-  catch (e) { return null; }
+  try {
+    const veri = JSON.parse(json);
+    if (veri && veri.surum === 3 && veri.kayit) {
+      const k = normalizeKayit(veri.kayit);
+      if (!k) return null;
+      k.__sonuclar = veri.sonuclar || null;
+      return k;
+    }
+    return normalizeKayit(veri);
+  } catch (e) { return null; }
 }
 
 function yaziOku() {
@@ -6283,6 +6310,10 @@ function bitir(tekrar) {
   });
   const genelFinal = ikiKiyiBittiMi();
   genelSoruMu = genelFinal;
+  const okumaBaslik = document.getElementById("okuma-baslik");
+  if (okumaBaslik) {
+    okumaBaslik.textContent = genelFinal ? "İki hikâye, altı okuma" : "Bu kıyının altı okuması";
+  }
 
   if (!genelFinal) {
   const belirsiz = durum.secimler.filter(serbestBelirsiz);
@@ -7440,7 +7471,9 @@ function ayarAc() {
   el.ayarKayitBilgi.textContent = k && ownHikaye(k.hikaye)
     ? HIKAYELER[k.hikaye].ad + " · " + (k.asama === "son" ? "tamamlandı" : String(k.bolumIndeks + 1).padStart(2, "0") + "/08") + " · " + kayitZaman(k.tarih)
     : "Kayıt yok.";
-  el.ayarKod.value = k ? kayitKodla(k) : "";
+  /* Kod, iki kıyı özetini de taşır; böylece başka cihazda ortak final ve
+     altı okuma kartları kaybolmaz. Tek kıyı bitmişse yalnızca o özet taşınır. */
+  el.ayarKod.value = k ? kayitKodla(k, sonuclariOku()) : "";
   kodOnay = null;
   silOnaySifirla("ayar", el.ayarKayitSil);
   ayarDurumYaz("");
@@ -7611,6 +7644,12 @@ el.ayarKodYukle.addEventListener("click", function () {
   if (mevcut && (!kodOnay || kodOnay !== ham)) {
     kodOnay = ham;
     ayarDurumYaz("Bu kod " + HIKAYELER[mevcut.hikaye].ad + " kaydının üzerine yazacak. Onamak için KODLA DEVAM ET'e tekrar bas.", "uyari");
+    return;
+  }
+  /* Kodda iki kıyı özeti varsa geri yükle. Eski kodlarda bu alan yoktur;
+     o durumda cihazdaki mevcut özetler korunur. */
+  if (k.__sonuclar && !pencereZarfYaz(SONUCLAR_PENCERE, k.__sonuclar)) {
+    ayarDurumYaz("Kıyı özetleri yazılamadı; kod yalnızca bu panelde. Sayfa yenilenmeden önce kopyala.", "uyari");
     return;
   }
   if (!kayitHamYaz(k) || !kayitOku()) {
