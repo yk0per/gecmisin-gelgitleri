@@ -1064,14 +1064,26 @@ body.son-marea.son-acik .son .epilog {
 .bulmaca-sonuc { max-width: 70ch; margin-top: 18px; line-height: 1.7; color: #e8e3d6; }
 .gun-profil, .gun-gecmis { max-width: 760px; color: #e8e3d6; line-height: 1.7; }
 .gun-gecmis p { margin: 8px 0; padding-bottom: 8px; border-bottom: 1px solid rgba(127, 167, 155, 0.16); }
-.tipler-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.tipler-diger { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.diger-okuma { padding: 18px; border: 1px solid rgba(127, 167, 155, 0.26); }
-.diger-okuma .diger-kuram { margin: 0; color: #7fa79b; font: 600 0.625rem/1.4 Arial, sans-serif; letter-spacing: 0.18em; }
-.diger-okuma .diger-kod { margin: 8px 0 0; color: #f1ecdf; font: 600 0.9rem/1.5 Arial, sans-serif; letter-spacing: 0.06em; }
-.diger-okuma .diger-metin { margin: 8px 0 0; color: #e8e3d6; font-size: 0.92rem; line-height: 1.6; }
-.tipler-bos { color: #7fa79b; line-height: 1.7; }
-.tip-oda { padding: 18px; border: 1px solid rgba(127, 167, 155, 0.26); }
+.tipler-list { display: block; max-width: 760px; }
+.tipler-gezinme {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 760px; margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid rgba(127, 167, 155, 0.24);
+}
+.tipler-dugme {
+  padding: 11px 18px; border: 1px solid rgba(127, 167, 155, 0.48);
+  background: transparent; color: #f1ecdf; cursor: pointer;
+  font: 600 0.625rem/1 Arial, sans-serif; letter-spacing: 0.14em;
+}
+.tipler-dugme:hover, .tipler-dugme:focus-visible { border-color: #f1ecdf; outline: none; }
+.tipler-dugme:disabled { opacity: 0.32; cursor: default; }
+.tipler-dugme:disabled:hover { border-color: rgba(127, 167, 155, 0.48); }
+.tipler-sayac { margin: 0; color: #7fa79b; font: 0.6875rem/1.4 Arial, sans-serif; letter-spacing: 0.14em; }
+.tip-oda { padding: 22px 24px; border: 1px solid rgba(127, 167, 155, 0.26); }
+.tip-oda .tip-ad { margin: 0 0 8px; font-size: 1.22rem; line-height: 1.4; }
+.tip-oda .tip-kod { margin: 0 0 12px; color: #f1ecdf; font: 600 0.92rem/1.5 Arial, sans-serif; letter-spacing: 0.05em; }
+.tip-oda .tip-itici, .tip-oda .tip-korku, .tip-oda .tip-sorun, .tip-oda .tip-tuzak { color: #e8e3d6; }
+.tip-oda .tip-hikaye { color: #cbd8cf; }
 .tip-oda.senin { border-color: #7fa79b; background: rgba(127, 167, 155, 0.08); }
 .tip-oda h3 { margin: 0 0 4px; font-weight: 400; }
 .tip-oda .tip-no { color: #7fa79b; font: 600 0.625rem/1.4 Arial, sans-serif; letter-spacing: 0.18em; }
@@ -1251,7 +1263,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
 
 /* Yuvarlak ses düğmesi dışındaki tüm kontroller 3 px köşe kullanır. */
 :where(button, input, textarea, select, article, .kayit, .giris-katman,
-      .karar-kutu, .calisma, .calisma-panel, .tip-oda, .diger-okuma, .sohbet-kayit,
+      .karar-kutu, .calisma, .calisma-panel, .tip-oda, .sohbet-kayit,
       .hikaye-menu):not(.ses-dugme) { border-radius: 3px; }
 
 /* Karar panosu: sert dikdörtgen yerine yumuşak, şeffaf ve hafif desenli yüzey. */
@@ -1484,7 +1496,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
       <p id="son-kapi-metin" tabindex="-1">Bu kıyı bitti. Diğer kıyı seni bekliyor.</p>
       <div id="son-yonlendirme" class="son-yonlendirme" hidden>
         <button type="button" data-calisma="gunluk"><b>GÜNLÜK BULMACA</b><span>Her gün bir soru; cevabın yalnızca o güne yazılır.</span></button>
-        <button type="button" data-calisma="tipler"><b>DOKUZ ODA</b><span>Korkuları ve itici güçleri kendi okumanla yan yana gör.</span></button>
+        <button type="button" data-calisma="tipler"><b>DOKUZ ODA</b><span>Kendi okumanı ve kalan beş okumayı sayfa sayfa gör.</span></button>
         <button type="button" data-calisma="konusma"><b>KONUŞMA</b><span>İzlerini ve yerel kaynakları sor; cevap bu cihazda üretilir.</span></button>
       </div>
       <div class="son-cikis">
@@ -1503,7 +1515,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
   <section id="calisma" class="bolum calisma" hidden aria-label="Çalışma odası">
     <p class="bolum-no">AÇILAN YER</p>
     <h1>Çalışma odası</h1>
-    <p class="calisma-giris">Oyunu bitirdin. Burada her gün küçük bir bulmaca, dokuz odanın korkuları ve bir konuşma var. Hepsi bu cihazda durur.</p>
+    <p class="calisma-giris">Oyunu bitirdin. Burada her gün küçük bir bulmaca, dokuz oda, onların dışındaki beş okuma ve bir konuşma var. Hepsi bu cihazda durur.</p>
 
     <nav id="calisma-sekmeler" class="calisma-sekmeler" aria-label="Bölümler">
       <button type="button" data-sekme="gunluk" class="aktif">BUGÜNÜN BULMACASI</button>
@@ -1523,10 +1535,13 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
     </div>
 
     <div id="sekme-tipler" class="calisma-panel" hidden>
-      <p class="calisma-not">Dokuz odanın her biri bir itici güç ve bir korku taşır. Burada senin seçtiğin yol da var, başkalarının yolu da.</p>
+      <p class="calisma-not">Dokuz oda ve onların dışındaki beş okuma. Her biri tek sayfada açılır; ileri ve geri ile gez.</p>
       <div id="tipler-list" class="tipler-list"></div>
-      <h3 class="calisma-alt-baslik">DOKUZ ODANIN DIŞINDAKİ BEŞ OKUMA</h3>
-      <div id="tipler-diger" class="tipler-diger"></div>
+      <div class="tipler-gezinme">
+        <button id="tipler-geri" class="tipler-dugme" type="button">← GERİ</button>
+        <p id="tipler-sayac" class="tipler-sayac" aria-live="polite"></p>
+        <button id="tipler-ileri" class="tipler-dugme" type="button">İLERİ →</button>
+      </div>
     </div>
 
     <div id="sekme-konusma" class="calisma-panel" hidden>
@@ -3386,7 +3401,9 @@ const el = {
   gunProfil: document.getElementById("gun-profil"),
   gunGecmis: document.getElementById("gun-gecmis"),
   tiplerList: document.getElementById("tipler-list"),
-  tiplerDiger: document.getElementById("tipler-diger"),
+  tiplerGeri: document.getElementById("tipler-geri"),
+  tiplerIleri: document.getElementById("tipler-ileri"),
+  tiplerSayac: document.getElementById("tipler-sayac"),
   menuKimlik: document.getElementById("menu-kimlik"),
   kimlikOzet: document.getElementById("kimlik-ozet"),
   ayarKimlik: document.getElementById("ayar-kimlik"),
@@ -6861,95 +6878,136 @@ document.addEventListener("visibilitychange", function () {
 });
 window.addEventListener("pagehide", oturumKaydet);
 
-function tiplerCiz() {
+/* Dokuz oda ve onların dışındaki beş okuma aynı akışta, tek tek sayfa
+   olarak açılır. Böylece ne uzun bir ara başlık ne de üst üste kart yığını
+   kalır; okuma, oyunun ilk sahnelerindeki gibi ileri-geri gezilir. */
+let tiplerSayfaNo = 0;
+
+function tiplerVerisi() {
   const c = calismaOku();
   const ben = c.profil ? Number(String(c.profil.enneagram).slice(0, 1)) : 0;
-  el.tiplerList.innerHTML = "";
-  for (let i = 1; i <= 9; i++) {
-    const d = TIP_DERINLIK[i];
-    const kart = document.createElement("article");
-    kart.className = "tip-oda" + (ben === i ? " senin" : "");
-    const satirlar = [
-      ["tip-no", "ODA " + String(i).padStart(2, "0") + (ben === i ? " · SENİN OKUMAN" : "")],
-      ["tip-ad", TIPLER[i]],
-      ["tip-itici", "İtici güç: " + d.itici],
-      ["tip-korku", "Korkusu: " + d.korku],
-      ["tip-sorun", "Zorlandığı yer: " + d.sorun],
-      ["tip-tuzak", "Tuzak: " + d.tuzak],
-      ["tip-hikaye", "Hikâyede: " + ((aktif.okumalar && aktif.okumalar.tip && aktif.okumalar.tip[i]) || OKUMALAR.tip[i] || "")]
-    ];
-    satirlar.forEach(function (satir, sira) {
-      const dugum = document.createElement(sira === 1 ? "h3" : "p");
-      dugum.className = satir[0];
-      dugum.textContent = satir[1];
-      kart.appendChild(dugum);
-    });
-    el.tiplerList.appendChild(kart);
-  }
-  tiplerDigerCiz();
-}
-
-/* Dokuz oda Enneagram'ın kendisidir. Kalan beş okuma da aynı sekmede,
-   profildeki kodların Türkçe karşılıklarıyla yan yana durur. */
-function tiplerDigerCiz() {
-  const alan = el.tiplerDiger;
-  if (!alan) return;
-  alan.innerHTML = "";
   const kaynak = kimlikOzetKaynagi();
-  if (!kaynak || !kaynak.profil) {
-    const bos = document.createElement("p");
-    bos.className = "tipler-bos";
-    bos.textContent = "Henüz bir kıyı bitirmedin. Bu beş okuma sekiz kararından çıkar.";
-    alan.appendChild(bos);
-    return;
-  }
-  const p = kaynak.profil;
+  const p = (kaynak && kaynak.profil) || {};
   const ok = OKUMALAR;
   const en = String(p.enneagram || "");
   const enNo = parseInt(en, 10);
   const enIc = en.slice(String(enNo).length);
   const ps = String(p.psikosoftip || "");
   const mbti = String(p.mbti || "");
-  const kartlar = [
-    {
-      kuram: "FREUD · İÇİNDEKİ ÜÇ SES", kod: p.freud ? freudAciklama(p.freud) : "",
-      metin: ok.freud[p.freud] || "Bu okuma için bir kayıt yok."
-    },
-    {
-      kuram: "İÇGÜDÜ · ÜÇ YÖN", kod: ICGUDULER[enIc] || "",
-      metin: ok.icgudu[enIc] || "Bu okuma için bir kayıt yok."
-    },
-    {
-      kuram: "PSIKOSOFI · DÖRT KUVVET", kod: ps,
-      metin: (ps ? psikoAciklama(ps) + " " : "") + (ok.psiko[ps.charAt(0)] || "")
-    },
-    {
-      kuram: "SOCIONICS · SEKİZ YÖN", kod: p.socionics || "",
-      metin: p.socionics ? socKisaCumlesi(p.socionics) : "Bu okuma için bir kayıt yok."
-    },
-    {
-      kuram: "MBTI · DÖRT YÖN", kod: mbti,
-      metin: (mbti ? mbtiAciklama(mbti) + ". " : "") +
-        mbti.split("").map(function (h) { return ok.mbti[h] || ""; }).filter(Boolean).join(" ")
-    }
-  ];
-  kartlar.forEach(function (k) {
-    const kart = document.createElement("article");
-    kart.className = "diger-okuma";
-    const kuram = document.createElement("p");
-    kuram.className = "diger-kuram";
-    kuram.textContent = k.kuram;
+  const yok = "Bu okuma için henüz bir kayıt yok.";
+  const sayfalar = [];
+
+  for (let i = 1; i <= 9; i++) {
+    const d = TIP_DERINLIK[i];
+    sayfalar.push({
+      tur: "oda", no: i,
+      satirlar: [
+        ["tip-itici", "İtici güç: " + d.itici],
+        ["tip-korku", "Korkusu: " + d.korku],
+        ["tip-sorun", "Zorlandığı yer: " + d.sorun],
+        ["tip-tuzak", "Tuzak: " + d.tuzak],
+        ["tip-hikaye", "Hikâyede: " + ((aktif.okumalar && aktif.okumalar.tip && aktif.okumalar.tip[i]) || OKUMALAR.tip[i] || "")]
+      ]
+    });
+  }
+
+  sayfalar.push({
+    tur: "okuma", sira: 1, ust: "FREUD",
+    ad: "İçindeki üç ses",
+    kod: p.freud ? freudAciklama(p.freud) : "",
+    metin: ok.freud[p.freud] || yok
+  });
+  sayfalar.push({
+    tur: "okuma", sira: 2, ust: "İÇGÜDÜ",
+    ad: "Üç yön",
+    kod: ICGUDULER[enIc] || "",
+    metin: ok.icgudu[enIc] || yok
+  });
+  sayfalar.push({
+    tur: "okuma", sira: 3, ust: "PSİKOSOFİ",
+    ad: "Dört kuvvet",
+    kod: ps,
+    metin: (ps ? psikoAciklama(ps) + " " : "") + (ok.psiko[ps.charAt(0)] || yok)
+  });
+  sayfalar.push({
+    tur: "okuma", sira: 4, ust: "SOCIONICS",
+    ad: "Sekiz yön",
+    kod: p.socionics || "",
+    metin: p.socionics ? socKisaCumlesi(p.socionics) : yok
+  });
+  sayfalar.push({
+    tur: "okuma", sira: 5, ust: "MBTI",
+    ad: "Dört yön",
+    kod: mbti,
+    metin: (mbti ? mbtiAciklama(mbti) + ". " : "") +
+      mbti.split("").map(function (h) { return ok.mbti[h] || ""; }).filter(Boolean).join(" ")
+  });
+
+  return { sayfalar: sayfalar, ben: ben };
+}
+
+function tiplerCiz() {
+  tiplerSayfaNo = 0;
+  tiplerSayfaCiz();
+}
+
+function tiplerSayfaCiz() {
+  if (!el.tiplerList) return;
+  const v = tiplerVerisi();
+  const sayfalar = v.sayfalar;
+  if (!sayfalar.length) return;
+  tiplerSayfaNo = Math.max(0, Math.min(tiplerSayfaNo, sayfalar.length - 1));
+  const s = sayfalar[tiplerSayfaNo];
+  const kart = document.createElement("article");
+  kart.className = "tip-oda";
+  const etiket = document.createElement("p");
+  etiket.className = "tip-no";
+
+  if (s.tur === "oda") {
+    if (v.ben === s.no) kart.classList.add("senin");
+    etiket.textContent = "ODA " + String(s.no).padStart(2, "0") +
+      (v.ben === s.no ? " · SENİN OKUMAN" : "");
+    const baslik = document.createElement("h3");
+    baslik.className = "tip-ad";
+    baslik.textContent = TIPLER[s.no];
+    kart.appendChild(etiket);
+    kart.appendChild(baslik);
+    s.satirlar.forEach(function (satir) {
+      const dugum = document.createElement("p");
+      dugum.className = satir[0];
+      dugum.textContent = satir[1];
+      kart.appendChild(dugum);
+    });
+  } else {
+    etiket.textContent = s.ust;
+    const baslik = document.createElement("h3");
+    baslik.className = "tip-ad";
+    baslik.textContent = s.ad;
     const kod = document.createElement("p");
-    kod.className = "diger-kod";
-    kod.textContent = k.kod || "—";
+    kod.className = "tip-kod";
+    kod.textContent = "Kod: " + (s.kod || "—");
     const metin = document.createElement("p");
-    metin.className = "diger-metin";
-    metin.textContent = k.metin.trim();
-    kart.appendChild(kuram);
+    metin.className = "tip-hikaye";
+    metin.textContent = s.metin;
+    kart.appendChild(etiket);
+    kart.appendChild(baslik);
     kart.appendChild(kod);
     kart.appendChild(metin);
-    alan.appendChild(kart);
-  });
+  }
+
+  el.tiplerList.innerHTML = "";
+  el.tiplerList.appendChild(kart);
+  if (el.tiplerSayac) el.tiplerSayac.textContent = (tiplerSayfaNo + 1) + " / " + sayfalar.length;
+  if (el.tiplerGeri) el.tiplerGeri.disabled = tiplerSayfaNo === 0;
+  if (el.tiplerIleri) el.tiplerIleri.disabled = tiplerSayfaNo === sayfalar.length - 1;
+}
+
+function tiplerSayfaGit(fark) {
+  const v = tiplerVerisi();
+  const yeni = tiplerSayfaNo + fark;
+  if (yeni < 0 || yeni >= v.sayfalar.length) return;
+  tiplerSayfaNo = yeni;
+  tiplerSayfaCiz();
 }
 
 function calismaSekme(ad) {
@@ -7738,6 +7796,8 @@ el.calismaKapat.addEventListener("click", calismaKapat);
 el.calismaSekmeler.querySelectorAll("button").forEach(function (b) {
   b.addEventListener("click", function () { calismaSekme(b.getAttribute("data-sekme")); });
 });
+el.tiplerGeri.addEventListener("click", function () { tiplerSayfaGit(-1); });
+el.tiplerIleri.addEventListener("click", function () { tiplerSayfaGit(1); });
 el.sohbetGonder.addEventListener("click", sohbetGonder);
 el.sohbetGirdi.addEventListener("keydown", function (e) {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sohbetGonder(); }

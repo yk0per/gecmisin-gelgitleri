@@ -35,14 +35,14 @@ ZIP paketini tercih ederseniz dosyayı çıkarın ve içindeki HTML dosyasını 
 - Ayarlardaki kayıt koduyla ilerlemeyi başka bir tarayıcıya taşıyabilirsiniz. Açılış ekranındaki **KODLA DEVAM ET** seçeneği bu kod için kullanılır.
 - İki kıyı bittiyse kod yalnızca son kıyıyı değil, iki kıyının okuma özetlerini de taşır; başka bir cihazda açtığınızda ortak final ve altı okuma kartı kaybolmaz.
 - Bir kıyı bitince menüde **KAYIT YERİ**'nin üstünde kısa bir kimlik özeti görünür; aynı özet ayarlardaki kayıt kodunun ve ortak finaldeki kimlik panosunun üstünde de durur. Kodlar Türkçe karşılıklarıyla birlikte yazılır; bu bir tanı değildir.
-- Çalışma odasındaki **DOKUZ ODA** sekmesinde dokuz oda ve onların dışındaki beş okuma (Üç ses, Üç yön, Dört kuvvet, Sekiz yön, Dört yön) yan yana durur.
+- Çalışma odasındaki **DOKUZ ODA** sekmesinde dokuz oda ve onların dışındaki beş okuma (Üç ses, Üç yön, Dört kuvvet, Sekiz yön, Dört yön) tek tek sayfa olarak açılır; **GERİ / İLERİ** ile oyunun ilk sahneleri gibi gezilir.
 - Tam sıfırlama için ayarlardaki **KAYDI SİL** seçeneğini kullanın.
 - Bu deneyim bir değerlendirme ya da klinik uygulama değildir. Doğru cevap yok; yorum sende. Bu bir değerlendirme değil.
 
 ## Sürüm doğrulaması (SHA-256)
 
-- `gecmisin-gelgitleri.html`: `A612D0C13579975F6E150D2AB6CFA97E6E02426DA6B976B3F475254113508C95`
-- `gecmisin-gelgitleri.zip`: `7D0E948C15E2503F70791472D935191256824275019139EF65EC1ABAD3D17E43`
+- `gecmisin-gelgitleri.html`: `23498EAA1BDD087766A1215043E63EDDF08AF3F5DAEAA3578430A08CEECF853A`
+- `gecmisin-gelgitleri.zip`: `65915DE338B4420448678CFC6AD1CABB2436EA770E320FD15E57A149597FCF4B`
 
 ---
 
