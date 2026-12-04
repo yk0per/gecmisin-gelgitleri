@@ -381,6 +381,15 @@ h2 { margin: 0 0 18px; font-size: 1.35rem; font-weight: 400; letter-spacing: -0.
   letter-spacing: 2.6px;
   opacity: 0.55;
 }
+.menu-kimlik {
+  margin: 26px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(127, 167, 155, 0.28);
+  color: #7fa79b;
+  font: 0.75rem/1.7 Arial, sans-serif;
+  letter-spacing: 0.04em;
+}
+.menu-kimlik b { color: #f1ecdf; font-weight: 600; }
 .kayit-satir { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .kayit-devam {
   display: flex;
@@ -999,6 +1008,8 @@ body.son-marea.son-acik .son .epilog {
 
 /* Ortak finalde altı okuma ve günlük bulmacalar tek panoda toplanır. */
 .pano-not { max-width: 68ch; margin: 0 0 18px; color: #5a635e; font-size: 0.92rem; line-height: 1.9; }
+.kimlik-ozet { margin: 0 0 20px; color: #3c4140; font: 0.8rem/1.8 Arial, sans-serif; white-space: pre-line; }
+.kimlik-ozet .ozet-kod { color: #2f5d52; font-weight: 600; }
 .pano-alt-baslik { margin: 38px 0 14px; color: #4f5855; font: 600 0.6875rem/1.5 Arial, sans-serif; letter-spacing: 0.2em; }
 .kimlik-panosu { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .kimlik-panosu article { padding: 16px 18px; border: 1px solid rgba(127, 167, 155, 0.34); background: rgba(255, 255, 255, 0.2); }
@@ -1054,6 +1065,12 @@ body.son-marea.son-acik .son .epilog {
 .gun-profil, .gun-gecmis { max-width: 760px; color: #e8e3d6; line-height: 1.7; }
 .gun-gecmis p { margin: 8px 0; padding-bottom: 8px; border-bottom: 1px solid rgba(127, 167, 155, 0.16); }
 .tipler-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tipler-diger { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.diger-okuma { padding: 18px; border: 1px solid rgba(127, 167, 155, 0.26); }
+.diger-okuma .diger-kuram { margin: 0; color: #7fa79b; font: 600 0.625rem/1.4 Arial, sans-serif; letter-spacing: 0.18em; }
+.diger-okuma .diger-kod { margin: 8px 0 0; color: #f1ecdf; font: 600 0.9rem/1.5 Arial, sans-serif; letter-spacing: 0.06em; }
+.diger-okuma .diger-metin { margin: 8px 0 0; color: #e8e3d6; font-size: 0.92rem; line-height: 1.6; }
+.tipler-bos { color: #7fa79b; line-height: 1.7; }
 .tip-oda { padding: 18px; border: 1px solid rgba(127, 167, 155, 0.26); }
 .tip-oda.senin { border-color: #7fa79b; background: rgba(127, 167, 155, 0.08); }
 .tip-oda h3 { margin: 0 0 4px; font-weight: 400; }
@@ -1077,6 +1094,7 @@ body.son-marea.son-acik .son .epilog {
 .ayar-dugme { padding: 10px 16px; border: 1px solid rgba(127, 167, 155, 0.5); background: transparent; color: #f1ecdf; cursor: pointer; font: 600 0.625rem/1 Arial, sans-serif; letter-spacing: 0.14em; }
 .ayar-kayit { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(127, 167, 155, 0.24); }
 .ayar-kayit-bilgi { margin: 0 0 12px; color: #7fa79b; font-size: 0.88rem; }
+.ayar-kimlik { margin: 0 0 12px; color: #7fa79b; font: 0.75rem/1.65 Arial, sans-serif; word-break: break-word; }
 .ayar-satir select { flex: 1; padding: 7px 9px; border: 1px solid rgba(127, 167, 155, 0.5); border-radius: 0; background: #202624; color: #f1ecdf; font: inherit; }
 .ayar-kod-etiket { display: block; margin: 0 0 8px; color: #7fa79b; font-size: 0.82rem; line-height: 1.5; }
 .ayar-kod { width: 100%; padding: 10px; border: 1px solid rgba(127, 167, 155, 0.32); border-radius: 0; background: rgba(10, 13, 11, 0.45); color: #f1ecdf; font: 0.75rem/1.5 Consolas, monospace; resize: vertical; }
@@ -1233,7 +1251,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
 
 /* Yuvarlak ses düğmesi dışındaki tüm kontroller 3 px köşe kullanır. */
 :where(button, input, textarea, select, article, .kayit, .giris-katman,
-      .karar-kutu, .calisma, .calisma-panel, .tip-oda, .sohbet-kayit,
+      .karar-kutu, .calisma, .calisma-panel, .tip-oda, .diger-okuma, .sohbet-kayit,
       .hikaye-menu):not(.ses-dugme) { border-radius: 3px; }
 
 /* Karar panosu: sert dikdörtgen yerine yumuşak, şeffaf ve hafif desenli yüzey. */
@@ -1342,6 +1360,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
           <span class="kart-kilit" hidden>Önce Marea kıyısını bitir; Sententia sonra açılır.</span>
         </button>
       </div>
+      <p id="menu-kimlik" class="menu-kimlik" hidden></p>
       <div id="kayit" class="kayit">
         <p class="kayit-etiket">KAYIT YERİ</p>
         <div class="kayit-satir">
@@ -1439,6 +1458,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
     <div class="son-adim" data-kosul="genel">
       <h2 class="yol-baslik" tabindex="-1">Kimlik panosu</h2>
       <p class="pano-not">İki kıyıdan çıkan altı okuma bir arada. Bu bir tanı değil; sekiz kararının nasıl okunduğu.</p>
+      <p id="kimlik-ozet" class="kimlik-ozet"></p>
       <div id="kimlik-panosu" class="kimlik-panosu"></div>
       <h3 class="pano-alt-baslik">Günlük bulmacaların izi</h3>
       <div id="gunluk-pano" class="gunluk-pano"></div>
@@ -1505,6 +1525,8 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
     <div id="sekme-tipler" class="calisma-panel" hidden>
       <p class="calisma-not">Dokuz odanın her biri bir itici güç ve bir korku taşır. Burada senin seçtiğin yol da var, başkalarının yolu da.</p>
       <div id="tipler-list" class="tipler-list"></div>
+      <h3 class="calisma-alt-baslik">DOKUZ ODANIN DIŞINDAKİ BEŞ OKUMA</h3>
+      <div id="tipler-diger" class="tipler-diger"></div>
     </div>
 
     <div id="sekme-konusma" class="calisma-panel" hidden>
@@ -1539,6 +1561,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
     <label class="ayar-satir" for="ayar-yazi"><span>Yazı boyutu</span><select id="ayar-yazi"><option value="0">Normal</option><option value="1">Büyük</option><option value="2">En büyük</option></select></label>
     <button id="ayar-dene" class="ayar-dugme" type="button">SESİ DENE</button>
     <div class="ayar-kayit">
+      <p id="ayar-kimlik" class="ayar-kimlik" hidden></p>
       <p id="ayar-kayit-bilgi" class="ayar-kayit-bilgi"></p>
       <label class="ayar-kod-etiket" for="ayar-kod">Kayıt kodu · kopyala veya başka cihazdan yapıştır. Başka cihazdan yapıştırırsan bu cihazdaki kayıt değişir; önce mevcut kodu kopyala.</label>
       <textarea id="ayar-kod" class="ayar-kod" rows="3" maxlength="200000" spellcheck="false" aria-label="Kayıt kodu"></textarea>
@@ -3363,6 +3386,10 @@ const el = {
   gunProfil: document.getElementById("gun-profil"),
   gunGecmis: document.getElementById("gun-gecmis"),
   tiplerList: document.getElementById("tipler-list"),
+  tiplerDiger: document.getElementById("tipler-diger"),
+  menuKimlik: document.getElementById("menu-kimlik"),
+  kimlikOzet: document.getElementById("kimlik-ozet"),
+  ayarKimlik: document.getElementById("ayar-kimlik"),
   sohbetKayit: document.getElementById("sohbet-kayit"),
   sohbetGirdi: document.getElementById("sohbet-girdi"),
   sohbetGonder: document.getElementById("sohbet-gonder"),
@@ -3726,8 +3753,74 @@ function kayitZaman(ms) {
   } catch (e) { return ""; }
 }
 
+/* Kayıt alanının üstündeki kısa kimlik özeti. Altı okumanın kodları ve
+   Türkçe karşılıkları bir arada durur; kodlar tek başına bırakılmaz.
+   Bu bir değerlendirme değil, sekiz kararın nasıl okunduğudur. */
+function kimlikOzetKaynagi() {
+  const s = sonuclariOku();
+  if (s && s.gelgit && s.kalan) {
+    const k = (s.kalan.okuma && s.kalan.okuma.enneagram) ? s.kalan.okuma : s.gelgit.okuma;
+    if (k && Object.keys(k).some(function (a) { return k[a]; })) {
+      return { profil: k, ikiKiyi: true };
+    }
+  }
+  const c = calismaOku();
+  if (c && c.profil && Object.keys(c.profil).some(function (a) { return c.profil[a]; })) {
+    return { profil: c.profil, ikiKiyi: false };
+  }
+  return null;
+}
+
+function kimlikOzetMetni() {
+  const kaynak = kimlikOzetKaynagi();
+  if (!kaynak) return "";
+  const p = kaynak.profil || {};
+  const kodlar = [], aciklamalar = [];
+  const ekle = function (kod, aciklama) {
+    if (!kod) return;
+    kodlar.push(kod);
+    if (aciklama) aciklamalar.push(aciklama);
+  };
+  const en = String(p.enneagram || "");
+  if (en) ekle(en.replace(/^(\d+)(so|sx|sp)$/i, "$2$1"), enneagramAciklama(en));
+  if (p.mbti && p.mbti !== "----") ekle(String(p.mbti).toUpperCase(), mbtiAciklama(p.mbti));
+  const freud = String(p.freud || "");
+  if (FREUD_AD[freud]) {
+    const sira = freud === "id" ? ["id", "ego", "sup"]
+      : (freud === "ego" ? ["ego", "id", "sup"] : ["sup", "ego", "id"]);
+    ekle(sira.join("/"), freudAciklama(freud) + " öne çıktı");
+  }
+  if (p.psikosoftip) ekle(String(p.psikosoftip), psikoAciklama(p.psikosoftip));
+  if (p.socionics) ekle(String(p.socionics), socKisaCumlesi(p.socionics));
+  if (p.ton) ekle(String(p.ton).toLocaleLowerCase("tr-TR"), "ton " + String(p.ton).toLocaleLowerCase("tr-TR"));
+  if (!kodlar.length) return "";
+  return {
+    kod: (kaynak.ikiKiyi ? "İki kıyı · " : "") + kodlar.join(" · "),
+    acik: aciklamalar.join(" · ")
+  };
+}
+
+function kimlikOzetCiz() {
+  const ozet = kimlikOzetMetni();
+  if (el.menuKimlik) {
+    el.menuKimlik.hidden = !ozet;
+    el.menuKimlik.textContent = ozet ? "KİMLİK ÖZETİ · " + ozet.kod + ". Bu bir tanı değil." : "";
+  }
+  if (el.ayarKimlik) {
+    el.ayarKimlik.hidden = !ozet;
+    el.ayarKimlik.textContent = ozet ? "Kimlik özeti: " + ozet.kod + "." : "";
+  }
+  if (el.kimlikOzet) {
+    el.kimlikOzet.textContent = ozet
+      ? "Kimlik özeti: " + ozet.kod + ".\nAçılımı: " + ozet.acik + ". Bu bir değerlendirme değil."
+      : "";
+  }
+  return ozet;
+}
+
 function kayitMenuGuncelle() {
   const k = kayitOku();
+  kimlikOzetCiz();
   el.kayit.hidden = false;
   if (!k) {
     el.kayitHikaye.textContent = "henüz yok";
@@ -5855,6 +5948,7 @@ function kimlikPanosuHazirla(s) {
 function genelFinalHazirla() {
   const s = sonuclariOku();
   if (!s || !s.gelgit || !s.kalan) return;
+  kimlikOzetCiz();
   const kiyilar = [s.gelgit, s.kalan];
 
   const profil = document.getElementById("genel-profiller");
@@ -6421,6 +6515,7 @@ function bitir(tekrar) {
   asama = "son";
   kayitYaz();
   calismaTamamla();
+  kimlikOzetCiz();
   el.sonYonlendirme.hidden = !calismaOku().tamam;
   satiriTamamla();
   el.oynanis.hidden = true;
@@ -6791,6 +6886,70 @@ function tiplerCiz() {
     });
     el.tiplerList.appendChild(kart);
   }
+  tiplerDigerCiz();
+}
+
+/* Dokuz oda Enneagram'ın kendisidir. Kalan beş okuma da aynı sekmede,
+   profildeki kodların Türkçe karşılıklarıyla yan yana durur. */
+function tiplerDigerCiz() {
+  const alan = el.tiplerDiger;
+  if (!alan) return;
+  alan.innerHTML = "";
+  const kaynak = kimlikOzetKaynagi();
+  if (!kaynak || !kaynak.profil) {
+    const bos = document.createElement("p");
+    bos.className = "tipler-bos";
+    bos.textContent = "Henüz bir kıyı bitirmedin. Bu beş okuma sekiz kararından çıkar.";
+    alan.appendChild(bos);
+    return;
+  }
+  const p = kaynak.profil;
+  const ok = OKUMALAR;
+  const en = String(p.enneagram || "");
+  const enNo = parseInt(en, 10);
+  const enIc = en.slice(String(enNo).length);
+  const ps = String(p.psikosoftip || "");
+  const mbti = String(p.mbti || "");
+  const kartlar = [
+    {
+      kuram: "FREUD · İÇİNDEKİ ÜÇ SES", kod: p.freud ? freudAciklama(p.freud) : "",
+      metin: ok.freud[p.freud] || "Bu okuma için bir kayıt yok."
+    },
+    {
+      kuram: "İÇGÜDÜ · ÜÇ YÖN", kod: ICGUDULER[enIc] || "",
+      metin: ok.icgudu[enIc] || "Bu okuma için bir kayıt yok."
+    },
+    {
+      kuram: "PSIKOSOFI · DÖRT KUVVET", kod: ps,
+      metin: (ps ? psikoAciklama(ps) + " " : "") + (ok.psiko[ps.charAt(0)] || "")
+    },
+    {
+      kuram: "SOCIONICS · SEKİZ YÖN", kod: p.socionics || "",
+      metin: p.socionics ? socKisaCumlesi(p.socionics) : "Bu okuma için bir kayıt yok."
+    },
+    {
+      kuram: "MBTI · DÖRT YÖN", kod: mbti,
+      metin: (mbti ? mbtiAciklama(mbti) + ". " : "") +
+        mbti.split("").map(function (h) { return ok.mbti[h] || ""; }).filter(Boolean).join(" ")
+    }
+  ];
+  kartlar.forEach(function (k) {
+    const kart = document.createElement("article");
+    kart.className = "diger-okuma";
+    const kuram = document.createElement("p");
+    kuram.className = "diger-kuram";
+    kuram.textContent = k.kuram;
+    const kod = document.createElement("p");
+    kod.className = "diger-kod";
+    kod.textContent = k.kod || "—";
+    const metin = document.createElement("p");
+    metin.className = "diger-metin";
+    metin.textContent = k.metin.trim();
+    kart.appendChild(kuram);
+    kart.appendChild(kod);
+    kart.appendChild(metin);
+    alan.appendChild(kart);
+  });
 }
 
 function calismaSekme(ad) {
@@ -7467,6 +7626,7 @@ function ayarAc() {
   ayarOdakOnceki = document.activeElement;
   ipucuKapat("oyun");
   ipucuKapat("karar");
+  kimlikOzetCiz();
   const k = kayitOku();
   el.ayarSes.checked = Ses.acikMi();
   el.ayarSeviye.value = String(Ses.seviye());
