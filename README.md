@@ -1,5 +1,7 @@
 # Geçmişin Gelgitleri
 
+**[Oyunu oyna](https://tides-of-the-past.web.app/)** · [GitHub Pages](https://yk0per.github.io/gecmisin-gelgitleri/)
+
 Tarayıcıda oynanan, çevrimdışı çalışan metin tabanlı bir etkileşimli hikâyedir. Kurulum, internet bağlantısı ve hesap gerektirmez.
 
 ## Oyun nedir?
