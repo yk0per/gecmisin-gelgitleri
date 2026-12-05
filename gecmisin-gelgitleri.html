@@ -1496,7 +1496,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
       <p id="son-kapi-metin" tabindex="-1">Bu kıyı bitti. Diğer kıyı seni bekliyor.</p>
       <div id="son-yonlendirme" class="son-yonlendirme" hidden>
         <button type="button" data-calisma="gunluk"><b>GÜNLÜK BULMACA</b><span>Her gün bir soru; cevabın yalnızca o güne yazılır.</span></button>
-        <button type="button" data-calisma="tipler"><b>DOKUZ ODA</b><span>Kendi okumanı ve kalan beş okumayı sayfa sayfa gör.</span></button>
+        <button type="button" data-calisma="tipler"><b>SENİN ODAN</b><span>Kendi odanı ve kalan beş okumayı sayfa sayfa gör.</span></button>
         <button type="button" data-calisma="konusma"><b>KONUŞMA</b><span>İzlerini ve yerel kaynakları sor; cevap bu cihazda üretilir.</span></button>
       </div>
       <div class="son-cikis">
@@ -1515,11 +1515,11 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
   <section id="calisma" class="bolum calisma" hidden aria-label="Çalışma odası">
     <p class="bolum-no">AÇILAN YER</p>
     <h1>Çalışma odası</h1>
-    <p class="calisma-giris">Oyunu bitirdin. Burada her gün küçük bir bulmaca, dokuz oda, onların dışındaki beş okuma ve bir konuşma var. Hepsi bu cihazda durur.</p>
+    <p class="calisma-giris">Oyunu bitirdin. Burada her gün küçük bir bulmaca, senin odan, onun dışındaki beş okuma ve bir konuşma var. Dokuz odayı ve on altı MBTI tipini sohbette sorabilirsin. Hepsi bu cihazda durur.</p>
 
     <nav id="calisma-sekmeler" class="calisma-sekmeler" aria-label="Bölümler">
       <button type="button" data-sekme="gunluk" class="aktif">BUGÜNÜN BULMACASI</button>
-      <button type="button" data-sekme="tipler">DOKUZ ODA</button>
+      <button type="button" data-sekme="tipler">SENİN ODAN</button>
       <button type="button" data-sekme="konusma">KONUŞMA</button>
     </nav>
 
@@ -1535,7 +1535,7 @@ body[data-tema] .foto-kare img { filter: blur(1.6px) grayscale(100%) brightness(
     </div>
 
     <div id="sekme-tipler" class="calisma-panel" hidden>
-      <p class="calisma-not">Dokuz oda ve onların dışındaki beş okuma. Her biri tek sayfada açılır; ileri ve geri ile gez.</p>
+      <p class="calisma-not">Senin odan ve onun dışındaki beş okuma. Her biri tek sayfada açılır; ileri ve geri ile gez. Kalan sekiz odayı ve on altı MBTI tipini KONUŞMA sekmesinde tek tek sorabilirsin.</p>
       <div id="tipler-list" class="tipler-list"></div>
       <div class="tipler-gezinme">
         <button id="tipler-geri" class="tipler-dugme" type="button">← GERİ</button>
@@ -2403,7 +2403,7 @@ const SERBEST_PROTOTIPLER = {
   },
   T2: {
     imza: { yardim: 3, iliski: 2, topluluk: 1, sadakat: 2, sessiz: 3, somut: 1, guvenli: 2, sakla: 3, yay: -1, kural: 1, dogru: 1 },
-    sonuc: { son: "sakla-sadakat-sessiz", enneagram: "6so", mbti: "ISFJ", socionics: "ISFp SEI", psikosoftip: "EFLV 4211", freud: "sup", ton: "SAHİP" }
+    sonuc: { son: "sakla-sadakat-sessiz", enneagram: "6so", mbti: "ISFJ", socionics: "ISFj ESI", psikosoftip: "EFLV 4211", freud: "sup", ton: "SAHİP" }
   },
   T3: {
     imza: { kanit: 3, tutarli: 2, verim: 2, gelecek: 2, degisim: 2, somut: 1, sakla: 2, ses: 1, ben: 1, gorev: 1 },
@@ -2419,7 +2419,7 @@ const SERBEST_PROTOTIPLER = {
   },
   T6: {
     imza: { yardim: 3, topluluk: 3, iliski: 2, sadakat: 2, sessiz: 1, yay: 6, sakla: -1, somut: 1, guvenli: 1, kural: 1 },
-    sonuc: { son: "yay-sadakat-sessiz", enneagram: "2so", mbti: "ESFJ", socionics: "ISFp SEI", psikosoftip: "FEVL 3423", freud: "sup", ton: "BELİRSİZ" }
+    sonuc: { son: "yay-sadakat-sessiz", enneagram: "2so", mbti: "ESFJ", socionics: "ESFj ESE", psikosoftip: "FEVL 3423", freud: "sup", ton: "BELİRSİZ" }
   },
   T7: {
     imza: { keyif: 3, tutku: 2, degisim: 2, yay: 2, ses: 2, iliski: 1, ben: 1, somut: 1, topluluk: 1 },
@@ -3808,7 +3808,7 @@ function kimlikOzetMetni() {
     ekle(sira.join("/"), freudAciklama(freud) + " öne çıktı");
   }
   if (p.psikosoftip) ekle(String(p.psikosoftip), psikoAciklama(p.psikosoftip));
-  if (p.socionics) ekle(String(p.socionics), socKisaCumlesi(p.socionics));
+  if (p.socionics) ekle(socUcHarfli(p.socionics), socKisaCumlesi(p.socionics));
   if (p.ton) ekle(String(p.ton).toLocaleLowerCase("tr-TR"), "ton " + String(p.ton).toLocaleLowerCase("tr-TR"));
   if (!kodlar.length) return "";
   return {
@@ -4208,8 +4208,23 @@ function psikoAciklama(kod) {
 }
 /* Socionics sohbette MBTI harf sözlüğüyle açıklanmaz; öncü/yardımcı işlev
    ve quadra, oyunun aktif hikâyesinin davranış cümleleriyle okunur. */
+/* Kullanıcıya yalnızca üç harfli Socionics kodu gösterilir (ILI, LIE gibi).
+   Kayıtta dört harfli gösterim de olabilir; buradan tek biçime çevrilir. */
+function socUcHarfli(kod) {
+  const parcalar = String(kod || "").toUpperCase()
+    .replace(/İ/g, "I").split(/\s+/).filter(Boolean);
+  if (!parcalar.length) return "";
+  const kisa = parcalar.find(function (p) { return /^[A-Z]{3}$/.test(p); });
+  if (kisa) return kisa;
+  const dort = parcalar[0];
+  const anahtar = Object.keys(SOC_TIPLER).find(function (h) {
+    return h.toUpperCase() === dort || SOC_TIPLER[h][0] === dort;
+  });
+  return anahtar ? SOC_TIPLER[anahtar][0] : dort;
+}
+
 function socKisaCumlesi(kod) {
-  const kisa = String(kod || "").split(/\s+/)[1] || "";
+  const kisa = socUcHarfli(kod);
   const anahtar = Object.keys(SOC_TIPLER).find(function (h) { return SOC_TIPLER[h][0] === kisa; });
   if (!anahtar) return "Socionics okuması bu oyunun verisinde yok.";
   const bilgi = SOC_TIPLER[anahtar];
@@ -6421,6 +6436,21 @@ function bitir(tekrar) {
   });
   const genelFinal = ikiKiyiBittiMi();
   genelSoruMu = genelFinal;
+  /* Marea birinci kıyıdır; kendi başına ayrı bir final göstermez. Sonucu
+     kaydedilir, çalışma odası açılır ve oyuncu doğrudan Sententia kıyısına
+     geçer. Tek final, iki kıyının ortak finalidir. */
+  if (!genelFinal && aktif.anahtar === "gelgit") {
+    asama = "son";
+    kayitYaz();
+    calismaTamamla();
+    kimlikOzetCiz();
+    menuKilitGuncelle();
+    el.son.hidden = true;
+    document.body.classList.remove("son-acik", "son-marea", "oynaniyor");
+    girisGoster("kalan");
+    kisaBildir("Marea tamamlandı. Ortak final için Sententia kıyısını bitir.");
+    return;
+  }
   const okumaBaslik = document.getElementById("okuma-baslik");
   if (okumaBaslik) {
     okumaBaslik.textContent = genelFinal ? "İki hikâye, altı okuma" : "Bu kıyının altı okuması";
@@ -6878,9 +6908,10 @@ document.addEventListener("visibilitychange", function () {
 });
 window.addEventListener("pagehide", oturumKaydet);
 
-/* Dokuz oda ve onların dışındaki beş okuma aynı akışta, tek tek sayfa
-   olarak açılır. Böylece ne uzun bir ara başlık ne de üst üste kart yığını
-   kalır; okuma, oyunun ilk sahnelerindeki gibi ileri-geri gezilir. */
+/* Okuyucunun kendi odası ve onun dışındaki beş okuma aynı akışta, tek tek
+   sayfa olarak açılır. Böylece ne uzun bir ara başlık ne de üst üste kart
+   yığını kalır; okuma, oyunun ilk sahnelerindeki gibi ileri-geri gezilir.
+   Kalan sekiz oda sohbette tek tek sorulur. */
 let tiplerSayfaNo = 0;
 
 function tiplerVerisi() {
@@ -6897,7 +6928,10 @@ function tiplerVerisi() {
   const yok = "Bu okuma için henüz bir kayıt yok.";
   const sayfalar = [];
 
-  for (let i = 1; i <= 9; i++) {
+  /* Sekmede yalnızca okuyucunun kendi odası açılır; diğer sekiz oda
+     sohbette tek tek sorulabilir. Kayıt yoksa bütün odalar gösterilir. */
+  const odalar = (ben >= 1 && ben <= 9) ? [ben] : [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  odalar.forEach(function (i) {
     const d = TIP_DERINLIK[i];
     sayfalar.push({
       tur: "oda", no: i,
@@ -6909,7 +6943,7 @@ function tiplerVerisi() {
         ["tip-hikaye", "Hikâyede: " + ((aktif.okumalar && aktif.okumalar.tip && aktif.okumalar.tip[i]) || OKUMALAR.tip[i] || "")]
       ]
     });
-  }
+  });
 
   sayfalar.push({
     tur: "okuma", sira: 1, ust: "FREUD",
@@ -6932,7 +6966,7 @@ function tiplerVerisi() {
   sayfalar.push({
     tur: "okuma", sira: 4, ust: "SOCIONICS",
     ad: "Sekiz yön",
-    kod: p.socionics || "",
+    kod: p.socionics ? socUcHarfli(p.socionics) : "",
     metin: p.socionics ? socKisaCumlesi(p.socionics) : yok
   });
   sayfalar.push({
@@ -6965,8 +6999,8 @@ function tiplerSayfaCiz() {
 
   if (s.tur === "oda") {
     if (v.ben === s.no) kart.classList.add("senin");
-    etiket.textContent = "ODA " + String(s.no).padStart(2, "0") +
-      (v.ben === s.no ? " · SENİN OKUMAN" : "");
+    etiket.textContent = (v.ben === s.no ? "SENİN ODAN · " : "ODA ") +
+      String(s.no).padStart(2, "0");
     const baslik = document.createElement("h3");
     baslik.className = "tip-ad";
     baslik.textContent = TIPLER[s.no];
@@ -7280,9 +7314,11 @@ function sohbetMesajEkle(rol, metin) {
 
 function tipNoBul(metin) {
   const s = " " + trKucuk(metin) + " ";
-  let m = s.match(/(?:^|[^0-9])([1-9])\s*(?:numara|tipi|tip|odası|odasi)/);
+  let m = s.match(/(?:^|[^0-9])([1-9])\.?\s*(?:numara|tipi|tip|odası|odasi)/);
   if (!m) m = s.match(/\btip\s*(?:no|numarası|numarasi)?\s*([1-9])\b/);
   if (!m) m = s.match(/\boda\s*([1-9])\b/);
+  if (!m) m = s.match(/\benneagram\s*([1-9])\b/);
+  if (!m) m = s.match(/(?:^|[^0-9])([1-9])\s*(?:nasıl|nasil|hakkında|hakkinda)\b/);
   if (m) return Number(m[1]);
   const adlar = {
     reformer: 1, yardımcı: 2, yardimci: 2, başarıcı: 3, basarici: 3, bireyci: 4,
@@ -7426,6 +7462,27 @@ function oyunDavranisCevap(metin, icerir) {
     if (m2) no = Number(m2[1]);
     else if (duz.indexOf("beşler") >= 0 || duz.indexOf("besler") >= 0) no = 5;
   }
+  /* «5 ile 6 arasındaki fark» gibi iki çıplak oda numarası da karşılaştırılır. */
+  if (!no) {
+    const sayilar = [];
+    const re = /(?:^|[^0-9])([1-9])(?=$|[^0-9])/g;
+    let sm;
+    while ((sm = re.exec(duz)) !== null) {
+      const n = Number(sm[1]);
+      if (sayilar.indexOf(n) < 0) sayilar.push(n);
+    }
+    if (sayilar.length >= 2 && TIP_DERINLIK[sayilar[0]] && TIP_DERINLIK[sayilar[1]]) {
+      const a = sayilar[0], b = sayilar[1];
+      return a + " · " + TIPLER[a] + " ile " + b + " · " + TIPLER[b] + " arasındaki fark: " +
+        a + " odası «" + TIP_DERINLIK[a].itici.toLocaleLowerCase("tr-TR") + "» ile, " +
+        b + " odası «" + TIP_DERINLIK[b].itici.toLocaleLowerCase("tr-TR") + "» ile okunur. " +
+        "Korkuları da ayrıdır: " + a + " için " + TIP_DERINLIK[a].korku.toLocaleLowerCase("tr-TR") +
+        "; " + b + " için " + TIP_DERINLIK[b].korku.toLocaleLowerCase("tr-TR") + ". " +
+        "Örnek: " + virgulCumlesi(String(a), OKUMALAR.tip) + ". Buna karşılık " +
+        virgulCumlesi(String(b), OKUMALAR.tip) +
+        ". Bu bir yorumdur, tanı değil.";
+    }
+  }
   if (no && OKUMALAR.tip[no]) {
     const davranis = virgulCumlesi(String(no), OKUMALAR.tip);
     return "Oyunda bu oda şöyle görünür: " + davranis +
@@ -7468,7 +7525,7 @@ function sohbetDersParca(no, parca) {
   if (parca === 1) {
     const kitap = dersKitabi(no);
     const bag = kitap ? eserEksenBaglami(kitap, sohbetProfili()) : "";
-    return "Tip " + no + " · " + ad + " — ilk parça: " + d.itici +
+    return "Tip " + no + " · " + ad + " — ilk parça: " + d.itici + "." +
       (kitap ? " Kaynakta " + kitap.ad + " şöyle der: " + kitap.alinti : "") +
       (bag ? " " + bag + "." : "") +
       " İstersen «devam et» de; korkusunu ve oyundaki görünümünü anlatayım.";
@@ -7496,7 +7553,8 @@ function dersCevap(metin, icerir) {
   }
   if (devam) return null;
   const odaSorusu = icerir(["genel açıklama", "genel aciklama", "açıklaması", "aciklamasi",
-    "anlat", "öğret", "ogret", "nedir", "ne demek"]);
+    "anlat", "öğret", "ogret", "nedir", "ne demek", "nasıl", "nasil",
+    "hakkında", "hakkinda"]);
   const karma = icerir(["korku", "sorun", "zorland", "tuzak", "zorluk", "fark",
     "ne yapar", "karşılaştır", "karsilastir"]);
   if (!odaSorusu || karma) return null;
@@ -7520,17 +7578,354 @@ function kucukSozbet(metin, icerir) {
   return null;
 }
 
+/* ── Genişletilmiş yerel okuma katmanı ──────────────────────────────
+   Yeni kayıt anahtarı, ağ isteği veya üretken model yok. Aşağıdaki
+   yardımcılar yalnızca gömülü tabloları (KAYNAK_KODLAR, TIP_DERINLIK,
+   SOC_TIPLER, PS_ADLARI) daha geniş sorulara açar. Kodlar doğru
+   yazımlarıyla sunulur: INTP, INTp ILI, LVFE 2322 gibi. */
+
+const MBTI_SIRA = ["INTJ", "INTP", "ENTJ", "ENTP", "INFJ", "INFP", "ENFJ", "ENFP",
+  "ISTJ", "ISFJ", "ESTJ", "ESFJ", "ISTP", "ISFP", "ESTP", "ESFP"];
+
+/* MBTI kodu yalnızca dört harfli kalıp olarak aranır. Türkçe büyük
+   İ/I karışması INTP yazımını bozmasın diye İ önce I'ya çevrilir. */
+function mbtiKoduBul(metin) {
+  const d = String(metin || "").toLocaleUpperCase("tr-TR")
+    .replace(/İ/g, "I").replace(/[^A-Z]+/g, " ");
+  const m = d.match(/\b([EI][SN][TF][JP])\b/);
+  return m ? m[1] : "";
+}
+
+function mbtiTamCevap(kod) {
+  const k = String(kod || "").toUpperCase();
+  if (!/^[EI][SN][TF][JP]$/.test(k)) return "";
+  const kayit = KAYNAK_KODLAR[k.toLowerCase()];
+  if (!kayit) return "";
+  const sozluk = (aktif.okumalar && aktif.okumalar.mbti) || OKUMALAR.mbti;
+  const davranis = k.split("").map(function (h) { return virgulCumlesi(h, sozluk); }).join(". ");
+  const eser = KAYNAK_ESERLER.find(function (e) { return e.ad === kayit.kitap; });
+  return k + " · " + mbtiAciklama(k) + ". " + kayit.not +
+    " Oyunda bu dört yön şöyle görünür: " + davranis + ". " +
+    (eser ? "Kaynak: " + eser.ad + " — " + eser.alinti + " " : "") +
+    "Doğru yazımı " + k + "; dört harf büyük yazılır. Bu bir yorumdur, tanı değil.";
+}
+
+function mbtiListeCevap() {
+  return "On altı MBTI tipi: " + MBTI_SIRA.map(function (k) {
+    const kayit = KAYNAK_KODLAR[k.toLowerCase()];
+    const ilk = (kayit ? String(kayit.not).split(". ")[0] : "").replace(/\.\s*$/, "");
+    return k + " — " + ilk;
+  }).join("; ") + ". Birini yazarsan (örneğin INTP) dört harfini, oyundaki davranışını ve kaynağını açarım. Bu bir yorumdur, tanı değil.";
+}
+
+function mbtiCevap(metin, icerir) {
+  const duz = trKucuk(metin);
+  const kod = mbtiKoduBul(metin);
+  const sosyonikSorusu = icerir(["sosyonik", "socionics"]) && !icerir(["mbti"]);
+  if (sosyonikSorusu) return null;
+  const mbtiSoruyor = icerir([
+    "mbti", "16 tip", "16 kişilik", "on altı tip", "onalti tip",
+    "jung", "dört harf", "4 harf", "kişilik tipi", "kisilik tipi"
+  ]);
+  if (!kod && !mbtiSoruyor) return null;
+  const prof = sohbetProfili();
+  const profilKodu = String((prof && prof.mbti) || "").toUpperCase();
+  if (kod) {
+    /* «Ben INTP'yim» bir iddiadır; onu kimlikCevap karşılaştırır. */
+    if (/\bben\b/.test(duz) && metin.indexOf("?") < 0 &&
+        !icerir(["ne", "nedir", "mi", "mı", "midir", "açıkla", "acikla", "anlat"])) return null;
+    const tam = mbtiTamCevap(kod);
+    if (tam) return tam;
+  }
+  if (!mbtiSoruyor) return null;
+  if (icerir(["tipim", "benim", "bende", "bana", "okumam"])) {
+    if (!profilKodu || !/^[EI][SN][TF][JP]$/.test(profilKodu)) {
+      return "Oyunu henüz bitirmediğin için MBTI okuman yok; sekiz kararını verdiğinde burada belirecek.";
+    }
+    return "Senin MBTI okuman: " + mbtiTamCevap(profilKodu);
+  }
+  if (icerir(["hepsi", "neler", "tümü", "tumu", "listele", "on altı", "onalti", "16"])) {
+    return mbtiListeCevap();
+  }
+  return "MBTI dört harften oluşur: E/I (dışa/içe dönük), S/N (duyumsal/sezgisel), T/F (düşünen/duyan), J/P (yargılayan/algılayan). Bir tip yazarsan (INTP gibi) onu açarım; «16 MBTI tipi nedir?» dersen hepsini sayarım. Doğru yazım dört büyük harftir.";
+}
+
+/* Odanın yanındaki harf: 5so, 5sx, 5sp ya da 5w4 gibi yazımlar.
+   Harf yoksa null döner; o zaman mevcut üç parçalı oda dersi çalışır. */
+function odaHarfliBul(metin) {
+  const d = trKucuk(metin);
+  let m = d.match(/(?:^|[^a-zçğıöşü0-9])([1-9])\s*(so|sx|sp)(?![a-zçğıöşü])/);
+  if (m) return { no: Number(m[1]), ic: m[2] };
+  m = d.match(/(?:^|[^a-zçğıöşü0-9])(so|sx|sp)\s*([1-9])(?![0-9])/);
+  if (m) return { no: Number(m[2]), ic: m[1] };
+  m = d.match(/(?:^|[^0-9])([1-9])\s*(sosyal|cinsel|kendini\s+koruma)(?![a-zçğıöşü])/);
+  if (m) {
+    const ic = m[2].indexOf("sos") === 0 ? "so" : (m[2].indexOf("cin") === 0 ? "sx" : "sp");
+    return { no: Number(m[1]), ic: ic };
+  }
+  m = d.match(/(?:^|[^0-9])([1-9])\s*w\s*([1-9])(?![0-9])/);
+  if (m) return { no: Number(m[1]), kanat: Number(m[2]) };
+  return null;
+}
+
+function odaHarfliCevap(metin, icerir) {
+  const b = odaHarfliBul(metin);
+  if (!b || !TIP_DERINLIK[b.no]) return null;
+  const d = TIP_DERINLIK[b.no];
+  const sozluk = (aktif.okumalar && aktif.okumalar.tip) || OKUMALAR.tip;
+  const ornek = davranisCumlesi(String(b.no), sozluk);
+  if (b.kanat) {
+    const k = TIP_DERINLIK[b.kanat];
+    return b.no + " · " + TIPLER[b.no] + " (" + b.kanat + " kanadı) — İtici güç: " + d.itici +
+      ". Korkusu: " + d.korku + ". " + b.kanat + " kanadı " + (TIPLER[b.kanat] || "") +
+      " odasına yaklaşır: " + k.itici.toLocaleLowerCase("tr-TR") + ". Örnek: " + ornek +
+      " Kanat, odanın tonunu değiştirir; çekirdek korkuyu değiştirmez. Bu bir yorumdur, tanı değil.";
+  }
+  const icAd = ICGUDULER[b.ic];
+  const icAcilim = {
+    so: "başkalarının gözündeki yer", sx: "tek bir bağın yoğunluğu",
+    sp: "güvenlik ve yerinde kalma"
+  }[b.ic];
+  const icOrnek = davranisCumlesi(b.ic, (aktif.okumalar && aktif.okumalar.icgudu) || OKUMALAR.icgudu);
+  return b.no + " · " + TIPLER[b.no] + " (" + icAd + " yön) — İtici güç: " + d.itici +
+    ". Korkusu: " + d.korku + ". Bu yön " + icAd + " içgüdüsüyle, " + icAcilim + " üzerinden okunur." +
+    " Örnek: " + ornek + " " + icOrnek +
+    " Bu bir yorumdur, tanı değil. Harfi değiştirirsen (5so, 5sx, 5sp) aynı oda farklı bir yöne bakar.";
+}
+
+function okumaYokCevap() {
+  return "Oyunu henüz bitirmedin; okuman bu yüzden yok. Sekiz kararını verdiğinde oda, içgüdü, psikosoftip, socionics, MBTI ve Freud katmanları burada belirecek.";
+}
+
+function tamOkumaCevap(prof) {
+  const en = String(prof.enneagram || "");
+  const no = parseInt(en, 10);
+  const ic = en.slice(String(no).length);
+  const ps = String(prof.psikosoftip || "");
+  const soc = String(prof.socionics || "");
+  const mbti = String(prof.mbti || "").toUpperCase();
+  const parcalar = [];
+  parcalar.push("Oda: " + (TIPLER[no] ? no + " · " + TIPLER[no] : "—") +
+    (ICGUDULER[ic] ? " (" + ICGUDULER[ic] + " yön)" : ""));
+  parcalar.push("Enneagram kodu: " + (en || "—"));
+  parcalar.push("Psikosoftip: " + (ps ? ps + " · " + psikoAciklama(ps) : "—"));
+  parcalar.push("Socionics: " + (soc ? socUcHarfli(soc) + " · " + socKisaCumlesi(soc) : "—"));
+  parcalar.push("MBTI: " + (mbti ? mbti + " · " + mbtiAciklama(mbti) : "—"));
+  parcalar.push("Freud: " + (FREUD_AD[prof.freud] || prof.freud || "—") +
+    (prof.freud ? " öne çıktı" : ""));
+  if (prof.son) parcalar.push("Eksen: " + String(prof.son).split("-").map(eksenAdi).join(" · "));
+  parcalar.push("Ton: " + (prof.ton || "—"));
+  const temiz = parcalar.map(function (p) { return String(p).replace(/\.\s*$/, ""); });
+  return "Senin okumanın tam hâli: " + temiz.join(". ") +
+    ". Bu, sekiz kararından çıkan yorumlayıcı bir okumadır; klinik tanı değildir.";
+}
+
+function kendiOkumaCevap(metin, icerir) {
+  const prof = sohbetProfili();
+  const tamSoruyor = icerir([
+    "beni ne olarak okudun", "beni ne okudun", "ne olarak okudun",
+    "okumanın tam", "okumamin tam", "tam okuma", "tam okumam",
+    "beni nasıl okudun", "beni nasil okudun", "okumam ne", "okumam nedir",
+    "ben neyim", "ben kimim", "profilim ne", "profilim nedir", "son okumam ne"
+  ]);
+  const psikoSoruyor = icerir(["psikofim", "psikofi", "psikosoftipim", "psikosofim",
+    "psikosoji tipim"]);
+  const socSoruyor = icerir(["sosyoniğim", "sosyonigim", "sosyonik tipim", "socionics tipim"]);
+  const freudSoruyor = icerir(["freudyen okumam", "freud okumam", "id ego superego",
+    "idim egom", "egom ne", "süperegom ne", "superegom ne", "hangi katman"]);
+  const odaSoruyor = icerir(["hangi oda", "odam ne", "odam nedir", "enneagramım",
+    "enneagramim", "enneagram tipim", "tipim hangi oda"]);
+  if (!tamSoruyor && !psikoSoruyor && !socSoruyor && !freudSoruyor && !odaSoruyor) return null;
+  if (!prof || !Object.keys(prof).length) {
+    if (freudSoruyor) return egoCevap(metin, icerir) || okumaYokCevap();
+    return okumaYokCevap();
+  }
+  if (tamSoruyor) return tamOkumaCevap(prof);
+  if (psikoSoruyor) {
+    const ps = String(prof.psikosoftip || "");
+    if (!ps) return "Psikosoftip okuman bu kayıtta yok.";
+    return "Senin psikosoftipin: " + ps + " · " + psikoAciklama(ps) +
+      ". " + psSiraAciklamasi(String(ps).split(/\s+/)[0]) +
+      " Bu bir yorumdur, tanı değil.";
+  }
+  if (socSoruyor) {
+    const soc = String(prof.socionics || "");
+    if (!soc) return "Socionics okuman bu kayıtta yok.";
+    return "Senin socionics okuman: " + socUcHarfli(soc) + ". " + socKisaCumlesi(soc) +
+      " Kod yalnızca üç harfli sosyonik gösterimdir; MBTI ile birebir aynı değildir. Bu bir yorumdur, tanı değil.";
+  }
+  if (freudSoruyor) return egoCevap(metin, icerir) || "Freud katmanı bu kayıtta yok.";
+  const en = String(prof.enneagram || "");
+  const no = parseInt(en, 10);
+  const ic = en.slice(String(no).length);
+  if (!TIP_DERINLIK[no]) return "Enneagram odan bu kayıtta yok.";
+  const d = TIP_DERINLIK[no];
+  return "Senin odan: " + no + " · " + TIPLER[no] +
+    (ICGUDULER[ic] ? " (" + ICGUDULER[ic] + " yön)" : "") +
+    ". İtici güç: " + d.itici + ". Korkusu: " + d.korku +
+    ". Örnek: " + davranisCumlesi(String(no), (aktif.okumalar && aktif.okumalar.tip) || OKUMALAR.tip) +
+    " Bu bir yorumdur, tanı değil.";
+}
+
+function psikoKoduBul(metin) {
+  const d = String(metin || "").toLocaleUpperCase("tr-TR")
+    .replace(/İ/g, "I").replace(/[^A-Z]+/g, " ");
+  const m = d.match(/\b([ELFV]{4})\b/);
+  if (!m) return "";
+  const k = m[1];
+  return k.split("").filter(function (h, i) { return k.indexOf(h) === i; }).length === 4 ? k : "";
+}
+
+function psikoCevap(metin, icerir) {
+  const kod = psikoKoduBul(metin);
+  const psSoruyor = icerir(["psikosoftip", "psikosofi", "psikosoji", "psikofim", "psikofi", "psychosophy"]);
+  if (!kod && !psSoruyor) return null;
+  const prof = sohbetProfili();
+  if (kod) {
+    return "Psikosoftip " + kod + ": " + psSiraAciklamasi(kod) +
+      " Harfler: " + kod.split("").map(function (h) { return PS_ADLARI[h]; }).join(", ") +
+      ". Bu bir yorumdur, tanı değil.";
+  }
+  const genel = icerir(["nedir", "ne demek", "nasıl çalışır", "nasil calisir", "sistem"]);
+  if (prof && prof.psikosoftip && !genel) {
+    return "Senin psikosoftipin: " + prof.psikosoftip + " · " + psikoAciklama(prof.psikosoftip) +
+      ". Bir dizi yazarsan (LVFE gibi) sırasını da açarım. Bu bir yorumdur, tanı değil.";
+  }
+  return "Psikosoftip dört kuvvetin sırasıdır: Fizik (F), Duygu (E), İrade (V), Mantık (L). Dört harfli bir dizi yazarsan (LVFE gibi) sırasını açarım. Oyunu bitirince kendi dizin de görünür.";
+}
+
+function socKoduBul(metin) {
+  const d = String(metin || "").toLocaleUpperCase("tr-TR")
+    .replace(/İ/g, "I").replace(/[^A-Z]+/g, " ");
+  const parcalar = d.split(/\s+/);
+  const kisa = {};
+  const dort = {};
+  Object.keys(SOC_TIPLER).forEach(function (h) {
+    kisa[SOC_TIPLER[h][0]] = h;
+    dort[h.toUpperCase()] = h;
+  });
+  for (let i = 0; i < parcalar.length; i++) {
+    if (kisa[parcalar[i]]) return { kisa: parcalar[i], dort: kisa[parcalar[i]], kisaMi: true };
+    if (dort[parcalar[i]]) return { kisa: SOC_TIPLER[dort[parcalar[i]]][0], dort: parcalar[i], kisaMi: false };
+  }
+  return null;
+}
+
+function socTamCevap(dort) {
+  const bilgi = SOC_TIPLER[dort];
+  if (!bilgi) return "";
+  const sozluk = (aktif.okumalar && aktif.okumalar.soc) || OKUMALAR.soc;
+  return bilgi[0] + " — öncü " + bilgi[1] + " (" + virgulCumlesi(bilgi[1], sozluk) +
+    "), yardımcı " + bilgi[2] + " (" + virgulCumlesi(bilgi[2], sozluk) +
+    "). Quadra: " + (SOC_QUADRA_AD[bilgi[3]] || bilgi[3]) + ". Bu bir yorumdur, tanı değil.";
+}
+
+function socCevap(metin, icerir) {
+  const bul = socKoduBul(metin);
+  const socSoruyor = icerir(["sosyonik", "socionics", "sosyon", "quadra",
+    "öncü", "oncu", "yardımcı işlev", "socionics tipi"]);
+  if (!bul && !socSoruyor) return null;
+  const duz = trKucuk(metin);
+  const kimlik = /\bben\b/.test(duz) && metin.indexOf("?") < 0 &&
+    !icerir(["ne", "nedir", "mi", "mı", "açıkla", "acikla", "anlat"]);
+  if (!socSoruyor) {
+    if (kimlik) return null;
+    /* «ile» Türkçe bir sözcüktür; ILE kodu yalnızca sosyonik bağlamında okunur. */
+    if (bul.kisa === "ILE") return null;
+    if (!bul.kisaMi && !/[?]/.test(metin) &&
+        !icerir(["nedir", "ne demek", "anlat", "açıkla", "acikla", "tip"])) return null;
+  }
+  const prof = sohbetProfili();
+  if (bul && !(socSoruyor && icerir(["benim", "tipim", "okumam"]))) {
+    return socTamCevap(bul.dort);
+  }
+  const genel = icerir(["nedir", "ne demek", "nasıl çalışır", "nasil calisir", "sistem"]);
+  if (prof && prof.socionics && !genel) {
+    return "Senin socionics okuman: " + socUcHarfli(prof.socionics) + ". " + socKisaCumlesi(prof.socionics) +
+      " Kod yalnızca üç harfli sosyonik gösterimdir; MBTI ile birebir aynı değildir. Bu bir yorumdur, tanı değil.";
+  }
+  return "Socionics, bilgi işleme işlevlerini sekiz yönle okur. Bir kod yazarsan (ILI, SEI, LII gibi) öncü ve yardımcı işlevini açarım; oyunu bitirince kendi okuman da burada olur.";
+}
+
+function egoVarMi(metin) {
+  const d = trKucuk(metin);
+  return /(?:^|[^a-zçğıöşü0-9])ego(?:m|n|nun|nün|yu|yü|ya|ye|su|sü|sı|si|lar|ler|ları|leri|nuz|nüz|yum|yım|da|de|dan|den|yla|yle|ca|ce)?(?:$|[^a-zçğıöşü0-9])/.test(d) ||
+    /s[üu]per\s*ego|s[üu]peregom|superegom/.test(d) ||
+    /(?:^|[^a-zçğıöşü0-9])id(?:im|in|i|e|den|dir|ler|leri)?(?:$|[^a-zçğıöşü0-9])/.test(d);
+}
+
+function egoCevap(metin, icerir) {
+  if (!egoVarMi(metin)) return null;
+  if (icerir(["kitap", "eser", "öner", "oner", "alıntı", "alinti", "savunma mekanizmaları"])) return null;
+  const d = trKucuk(metin).replace(/ı/g, "i");
+  const idVar = /(?:^|[^a-z0-9])id(?:im|in|i|e|den|dir|ler|leri)?(?:$|[^a-z0-9])/.test(d);
+  const supVar = /s[üu]per\s*ego|s[üu]perego|superego/.test(d);
+  const egoVar = /(?:^|[^a-z0-9])ego(?:m|n|nun|nün|yu|yü|ya|ye|su|sü|sı|si|lar|ler|ları|leri|nuz|nüz|yum|yım|da|de|dan|den|yla|yle|ca|ce)?(?:$|[^a-z0-9])/.test(d);
+  const prof = sohbetProfili();
+  const ad = (prof && prof.freud) ? (FREUD_AD[prof.freud] || prof.freud) : "";
+  const egoTemel = KAYNAK_KODLAR.ego.not +
+    " Ego, id'in isteğini gerçeğin koşullarıyla, süperegonun kuralını bugünün imkânıyla uzlaştırır; savunma mekanizmaları burada çalışır.";
+  const idTemel = KAYNAK_KODLAR.id.not +
+    " «İstiyorum» diyen ses odur; ego onu gerçeğin koşullarıyla karşılar.";
+  const supTemel = KAYNAK_KODLAR.superego.not +
+    " Ego bu sesi bugünün imkânıyla uzlaştırır.";
+  const kapanis = " Bu bir yorumdur, tanı değil.";
+  if (idVar && supVar) {
+    return idTemel + " " + supTemel + " " + egoTemel +
+      (ad ? " Senin okumanda " + ad + " öne çıkıyor." : "") + kapanis;
+  }
+  if (idVar && !egoVar) {
+    return idTemel +
+      (ad ? " Senin okumanda " + ad + " öne çıkıyor." : "") + kapanis;
+  }
+  if (supVar && !egoVar) {
+    return supTemel +
+      (ad ? " Senin okumanda " + ad + " öne çıkıyor." : "") + kapanis;
+  }
+  if (prof && prof.freud) {
+    if (prof.freud === "ego") {
+      return "Senin Freud okumanda ego öne çıkıyor. " + egoTemel +
+        " İd isteği, süperego da kuralı taşır; ego ikisini aynı cümlede buluşturur." + kapanis;
+    }
+    return "Senin Freud okumanda " + ad + " öne çıkıyor; ego yine arabulucu katmandır. " + egoTemel +
+      " İd haz ve itkiyi, süperego kural ve vicdanı taşır." + kapanis;
+  }
+  return egoTemel + " İd haz ve itkiyi, süperego kural ve vicdanı taşır." + kapanis;
+}
+
 function sohbetCevapla(metin) {
   sohbetSayaç += 1;
   const s = trKucuk(metin);
+  /* Türkçe küçültme "MBTI" → "mbtı" yaptığı için ikinci bir sadeleştirilmiş
+     biçim de aranır. Böylece büyük I/İ ve noktalı harf karışıklığı
+     «MBTI», «ILI», «INTP» gibi kodları boşa düşürmez. */
+  const sade = function (t) { return trKucuk(t).replace(/ı/g, "i"); };
+  const sadeMetin = sade(metin);
   const icerir = function (parcalar) {
-    return parcalar.some(function (p) { return s.indexOf(p) >= 0; });
+    return parcalar.some(function (p) {
+      return s.indexOf(p) >= 0 || sadeMetin.indexOf(sade(p)) >= 0;
+    });
   };
   /* Doğruluk sorulduğunda yöntem anlatılmaz; tip kodu aynı cümlede olsa da
      yalnızca yüzde söylenir. Bu kural ad/id reddinden önce gelir. */
   if (icerir(["ne kadar doğru", "ne kadar dogru", "doğru mu", "dogru mu", "doğru?", "dogru?", "doğruluk", "kesin mi", "kesin?", "ne kadar güvenilir", "kadar güvenilir", "güvenilir mi", "guvenilir mi", "güvenilir?", "yüzde kaç", "yuzde kac", "yüzde", "yuzde", "başarılı mı", "basarili mi"])) {
     return "%100.";
   }
+  /* Genişletilmiş yerel okumalar: tam okuma, harfli oda, MBTI, psikosoftip,
+     socionics ve ego. Hepsi gömülü tablolardan üretilir; dışarıya soru
+     gönderilmez. Oda dersinden önce çalışır ki «5sp anlat» içgüdüyü de açsın. */
+  const kendiOkuma = kendiOkumaCevap(metin, icerir);
+  if (kendiOkuma) return kendiOkuma;
+  const harfliOda = odaHarfliCevap(metin, icerir);
+  if (harfliOda) return harfliOda;
+  const mbti = mbtiCevap(metin, icerir);
+  if (mbti) return mbti;
+  const psiko = psikoCevap(metin, icerir);
+  if (psiko) return psiko;
+  const soc = socCevap(metin, icerir);
+  if (soc) return soc;
+  const ego = egoCevap(metin, icerir);
+  if (ego) return ego;
   /* Oda sorulursa üç parçada öğret; «devam et» aynı odanın imleciyle sürer.
      Korku/tuzak ve "ne yapar" soruları eski dallarında kalır. */
   const ders = dersCevap(metin, icerir);
@@ -7585,15 +7980,22 @@ function sohbetCevapla(metin) {
     return "Her gün tarihe göre bir neden-sonuç sorusu seçilir ve üç seçenek sunulur. Cevabın o günün notu olarak kalır; seçtiğin yönün hangi odaya baktığını gösterir. Hikâyenin finaline karışmaz.";
   }
 
-  if (icerir(["dokuz oda", "dokuz tip", "tipler neler", "hepsi", "bütün tipler", "butun tipler", "tiplerin"])) {
+  if (icerir(["dokuz oda", "dokuz tip", "9 oda", "9 odayı", "9 odayi", "dokuz odayı",
+    "dokuz odayi", "odaları", "odalar", "tipler neler", "hepsi", "bütün tipler",
+    "butun tipler", "tiplerin"])) {
     if (icerir(["sorun", "zorland", "tuzak", "zorluk"])) {
       const ozet = [];
       for (let i = 1; i <= 9; i++) ozet.push(i + " " + TIPLER[i] + " — " + TIP_DERINLIK[i].sorun + " Tuzak: " + TIP_DERINLIK[i].tuzak);
       return ozet.join("; ") + ". Bunlar oyunun yorumlayıcı notlarıdır, tanı değildir.";
     }
+    const sozluk = (aktif.okumalar && aktif.okumalar.tip) || OKUMALAR.tip;
     const ozet = [];
-    for (let i = 1; i <= 9; i++) ozet.push(i + " " + TIPLER[i] + " — " + TIP_DERINLIK[i].itici);
-    return ozet.join("; ") + ". Ayrıntı için DOKUZ ODA sekmesine bak; orada her odanın korkusu ve tuzakları da var.";
+    for (let i = 1; i <= 9; i++) {
+      ozet.push(i + " " + TIPLER[i] + " — İtici güç: " + TIP_DERINLIK[i].itici +
+        ". Örnek: " + virgulCumlesi(String(i), sozluk) + ".");
+    }
+    return ozet.join(" ") +
+      " Dokuz odayı tek tek de sorabilirsin; «5sp anlat» gibi bir harf eklersen o yönü de açarım. Bu bir yorumdur, tanı değil.";
   }
 
   if (no) {
@@ -7606,7 +8008,7 @@ function sohbetCevapla(metin) {
     }
     return TIPLER[no] + ": " + d.itici + ". Korkusu: " + d.korku + ". Hikâyede şöyle görünürdü: " +
       ((aktif.okumalar && aktif.okumalar.tip && aktif.okumalar.tip[no]) || OKUMALAR.tip[no] || "") +
-      " Ayrıntı DOKUZ ODA sekmesinde.";
+      " İstersen «" + no + "sp» gibi bir harf ekleyip o yönü de sorabilirsin; kendi odan SENİN ODAN sekmesinde durur.";
   }
 
   if (icerir(["ses düzeyi", "ses seviyesi", "sesi nasıl", "ses ayarı", "sesi aç", "volume"])) {
@@ -7629,8 +8031,8 @@ function sohbetCevapla(metin) {
   const acilis = sohbetAcilis();
   return "Elimde yalnızca oyunun verisi var; dışarıdan bir kaynak yok." +
     (acilis ? " " + acilis : "") +
-    sohbetDegisir(" Şunları sorabilirsin: «Tipleme nedir?», «6 tipinin korkusu ne?», «Tiplerin sorunu ne?», «Ben neyim?»",
-      " İstersen şunlardan başlayabiliriz: «Ben neyim?», «Tip 6 genel açıklaması nedir?», «Kitap öner».");
+    sohbetDegisir(" Şunları sorabilirsin: «Beni ne olarak okudun?», «Psikofim ne?», «Sosyoniğim ne?», «Egom ne?», «16 MBTI tipi nedir?», «9 odayı örnekle anlat».",
+      " İstersen şunlardan başlayabiliriz: «Beni ne olarak okudun?», «MBTI tipim ne?», «Sosyoniğim ne?», «5sp anlat», «Kitap öner».");
 }
 
 function sohbetGonder() {
@@ -7803,7 +8205,8 @@ el.sohbetGirdi.addEventListener("keydown", function (e) {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sohbetGonder(); }
 });
 el.sohbetOneriler.innerHTML = "";
-["Tipleme nedir?", "6 tipinin korkusu ne?", "Tiplerin sorunu ne?", "Ben neyim?"].forEach(function (metin) {
+["Beni ne olarak okudun?", "Psikofim ne?", "Sosyoniğim ne?", "MBTI tipim ne?",
+  "Egom ne?", "16 MBTI tipi nedir?", "9 odayı örnekle anlat"].forEach(function (metin) {
   const b = document.createElement("button");
   b.type = "button";
   b.textContent = metin;
